@@ -123,3 +123,5 @@ Resources
 
 * [This project on GitHub](https://github.com/dcycle/docker-phpstan-drupal)
 * [This project on Docker Hub](https://hub.docker.com/r/dcycle/phpstan-drupal)
+
+This is a random string to trigger rebuilding: D3719779-9F3C-4850-AE35-FC67E39B4C5B
