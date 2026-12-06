@@ -1,9 +1,15 @@
-[![CircleCI](https://circleci.com/gh/dcycle/docker-phpstan-drupal.svg?style=svg)](https://circleci.com/gh/dcycle/docker-phpstan-drupal)
+[![GitHub Actions](https://github.com/dcycle/docker-phpstan-drupal/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 Perform static analysis of Drupal PHP code with [PHPStan](https://github.com/phpstan/phpstan) and [PHPStan-Drupal](https://github.com/mglaman/phpstan-drupal) on Drupal using PHP 8.
 
 For example:
 
+    # Run Scans drupal 11 support
+    docker run --rm \
+      -v $(pwd)/example01/modules_i_want_to_test:/var/www/html/modules/custom \
+      dcycle/phpstan-drupal:5 /var/www/html/modules/custom
+
+    # Run Scans drupal 9 support
     docker run --rm \
       -v $(pwd)/example01/modules_i_want_to_test:/var/www/html/modules/custom \
       dcycle/phpstan-drupal:4 /var/www/html/modules/custom
@@ -36,7 +42,7 @@ Obviously, we generally want to fix the underlying problem, but if for whatever 
 
 Version history and migrating from one version to another
 -----
-
+* dcycle/phpstan-drupal:5 is based on Drupal 11, and PHP 8
 * dcycle/phpstan-drupal:4 is based on Drupal 9, and PHP 8; Drupal 8-specific code will trigger errors; the deprecated `autoload_files` has been replaced with `bootstrapFiles` in `docker-resources/phpstan.neon`. Version 4 now also includes functionalty from [dcycle/docker-drupal-check](https://github.com/dcycle/docker-drupal-check).
 * dcycle/phpstan-drupal:3 is based on Drupal 9; Drupal 8-specific code might trigger errors.
 * dcycle/phpstan-drupal:2 uses `@phpstan-ignore-next-line` to ignore the next line of code.
